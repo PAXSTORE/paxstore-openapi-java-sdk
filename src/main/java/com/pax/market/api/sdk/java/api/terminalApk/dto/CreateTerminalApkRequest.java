@@ -32,6 +32,9 @@ public class CreateTerminalApkRequest implements Serializable{
 	private boolean wifiOnly;
 	private String effectiveTime;
 	private String expiredTime;
+	private String installStartTime;
+	private String installEndTime;
+	private String installWeeklyDay;
 	private Boolean validateUndefinedParameter;
 	private Boolean launcher;
 
@@ -278,6 +281,62 @@ public class CreateTerminalApkRequest implements Serializable{
 		if(expiredTime != null) {
 			this.expiredTime = DateFormatUtils.ISO_8601_EXTENDED_DATETIME_TIME_ZONE_FORMAT.format(expiredTime);
 		}
+	}
+
+	/**
+	 * Gets install start time, in HH:mm format.
+	 *
+	 * @return the install start time
+	 */
+	public String getInstallStartTime() {
+		return installStartTime;
+	}
+
+	/**
+	 * Sets install start time, in HH:mm format.
+	 *
+	 * @param installStartTime the install start time
+	 */
+	public void setInstallStartTime(String installStartTime) {
+		this.installStartTime = installStartTime;
+	}
+
+	/**
+	 * Gets install end time, in HH:mm format.
+	 *
+	 * @return the install end time
+	 */
+	public String getInstallEndTime() {
+		return installEndTime;
+	}
+
+	/**
+	 * Sets install end time, in HH:mm format.
+	 *
+	 * @param installEndTime the install end time
+	 */
+	public void setInstallEndTime(String installEndTime) {
+		this.installEndTime = installEndTime;
+	}
+
+	/**
+	 * Gets install weekly day. Sunday=1, Monday=2, ..., Saturday=7.
+	 * Multiple days are separated by ',' (e.g. 1,3,7).
+	 *
+	 * @return the install weekly day
+	 */
+	public String getInstallWeeklyDay() {
+		return installWeeklyDay;
+	}
+
+	/**
+	 * Sets install weekly day. Sunday=1, Monday=2, ..., Saturday=7.
+	 * Multiple days are separated by ',' (e.g. 1,3,7).
+	 *
+	 * @param installWeeklyDay the install weekly day
+	 */
+	public void setInstallWeeklyDay(String installWeeklyDay) {
+		this.installWeeklyDay = installWeeklyDay;
 	}
 
 	/**
