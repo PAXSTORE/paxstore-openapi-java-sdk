@@ -377,8 +377,8 @@ Result<TerminalApkDTO> result = terminalApkApi.searchTerminalApk(1,1,TerminalApk
                 "forceUpdate": false,
                 "wifiOnly": false,
                 "effectiveTime": 1750663260000,
-                "installStartTime": "08:30",
-                "installEndTime": "18:00",
+                "installStartTime": "08:30:00",
+                "installEndTime": "18:00:00",
                 "installWeeklyDay": "1,3,7",
                 "status": "A",
                 "actionStatus": 2,
@@ -400,19 +400,19 @@ Result<TerminalApkDTO> result = terminalApkApi.searchTerminalApk(1,1,TerminalApk
 
 The type in dataSet is TerminalApkDTO. And the structure like below.
 
-| Name             | Type                | Description                                                  |
-| :--------------- | :------------------ | :----------------------------------------------------------- |
-| id               | Long                | the id of terminal apk                                       |
-| apkPackageName   | String              | the packageName of apk                                       |
-| apkVersionName   | String              | the version name of apk                                      |
-| apkVersionCode   | Long                | the version code of apk                                      |
-| terminalSN       | String              | the serialNo of terminal                                     |
-| status           | String              | the status of terminal apk, value can be one of A(Active) and S(Suspend) |
+| Name             | Type                | Description                                                                   |
+| :--------------- | :------------------ |:------------------------------------------------------------------------------|
+| id               | Long                | the id of terminal apk                                                        |
+| apkPackageName   | String              | the packageName of apk                                                        |
+| apkVersionName   | String              | the version name of apk                                                       |
+| apkVersionCode   | Long                | the version code of apk                                                       |
+| terminalSN       | String              | the serialNo of terminal                                                      |
+| status           | String              | the status of terminal apk, value can be one of A(Active) and S(Suspend)      |
 | actionStatus     | String              | the action status, please refer to [Action Status](APPENDIX.md#action-status) |
-| installStartTime | String              | the daily install start time, in HH:mm format                |
-| installEndTime   | String              | the daily install end time, in HH:mm format                  |
-| installWeeklyDay | String              | the days for installation: 1=Sunday, ..., 7=Saturday, separated by ',' |
-| terminalApkParam | TerminalApkParamDTO | the apk parameter task information                           |
+| installStartTime | String              | the daily install start time, in HH:mm:ss format                              |
+| installEndTime   | String              | the daily install end time, in HH:mm:ss format                                |
+| installWeeklyDay | String              | the days for installation: 1=Sunday, ..., 7=Saturday, separated by ','        |
+| terminalApkParam | TerminalApkParamDTO | the apk parameter task information                                            |
 
 The type in dataSet is TerminalApkParamDTO. And the structure like below.
 
@@ -489,8 +489,8 @@ Result<TerminalApkDTO> result = terminalApkApi.getTerminalApk(17850L, pidList);
 		"apkVersionName": "7.5.0",
 		"apkVersionCode": "75",
 		"terminalSN": "87879696",
-		"installStartTime": "08:30",
-		"installEndTime": "18:00",
+		"installStartTime": "08:30:00",
+		"installEndTime": "18:00:00",
 		"installWeeklyDay": "1,3,7",
 		"status": "A",
 		"actionStatus": 2,
@@ -502,21 +502,21 @@ Result<TerminalApkDTO> result = terminalApkApi.getTerminalApk(17850L, pidList);
 <br>
 The type of data is TerminalApkDTO, and the structure shows below.
 
-| Name           | Type   | Description                                                  |
-| :------------- | :----- | :----------------------------------------------------------- |
-| id             | Long   | the id of terminal apk                                       |
-| apkPackageName | String | the packageName of apk                                       |
-| apkVersionName | String | the version name of apk                                      |
-| apkVersionCode | Long   | the version code of apk                                      |
-| terminalSN     | String | the serialNo of terminal                                     |
-| status         | String | the status of terminal apk, value can be one of A(Active) and S(Suspend) |
-| actionStatus   | String | the action status, please refer to [Action Status](APPENDIX.md#action-status) |
+| Name           | Type   | Description                                                                          |
+| :------------- | :----- |:-------------------------------------------------------------------------------------|
+| id             | Long   | the id of terminal apk                                                               |
+| apkPackageName | String | the packageName of apk                                                               |
+| apkVersionName | String | the version name of apk                                                              |
+| apkVersionCode | Long   | the version code of apk                                                              |
+| terminalSN     | String | the serialNo of terminal                                                             |
+| status         | String | the status of terminal apk, value can be one of A(Active) and S(Suspend)             |
+| actionStatus   | String | the action status, please refer to [Action Status](APPENDIX.md#action-status)        |
 | errorCode      | int    | the error code, please refer to [Action Error Codes](APPENDIX.md#action-error-codes) |
-| installStartTime | String | the daily install start time, in HH:mm format               |
-| installEndTime | String | the daily install end time, in HH:mm format                 |
-| installWeeklyDay | String | the days for installation: 1=Sunday, ..., 7=Saturday, separated by ',' |
+| installStartTime | String | the daily install start time, in HH:mm:ss format                                     |
+| installEndTime | String | the daily install end time, in HH:mm:ss format                                       |
+| installWeeklyDay | String | the days for installation: 1=Sunday, ..., 7=Saturday, separated by ','               |
 
-Note: installStartTime and installEndTime are in HH:mm format (e.g. 08:30); installWeeklyDay uses 1 for Sunday through 7 for Saturday, with multiple days separated by ',' (e.g. 1,3,7).
+Note: in returned data installStartTime and installEndTime are in HH:mm:ss format (e.g. 08:30:00), while create requests use HH:mm (e.g. 08:30); installWeeklyDay uses 1 for Sunday through 7 for Saturday, with multiple days separated by ',' (e.g. 1,3,7).
 
 **Possible client validation errors**
 

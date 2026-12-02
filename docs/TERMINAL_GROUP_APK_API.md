@@ -84,8 +84,8 @@ Result<SimpleTerminalGroupApkDTO> result = terminalGroupApkApi.getTerminalGroupA
 		"apkPackageName": "com.baidu.tieba",
 		"pendingCount": 8,
 		"effectiveTime": 1576118640000,
-		"installStartTime": "08:30",
-		"installEndTime": "18:00",
+		"installStartTime": "08:30:00",
+		"installEndTime": "18:00:00",
 		"installWeeklyDay": "1,3,7",
 		"apkVersionCode": 167968776,
 		"successCount": 0,
@@ -181,8 +181,8 @@ Result<SimpleTerminalGroupApkDTO> result = terminalGroupApkApi.searchTerminalGro
 		"pendingCount": 0,
 		"apkVersionCode": 57,
 		"successCount": 0,
-		"installStartTime": "08:30",
-		"installEndTime": "18:00",
+		"installStartTime": "08:30:00",
+		"installEndTime": "18:00:00",
 		"installWeeklyDay": "1,3,7",
 		"id": 1644,
 		"updatedDate": 1562219872000,
@@ -194,25 +194,27 @@ Result<SimpleTerminalGroupApkDTO> result = terminalGroupApkApi.searchTerminalGro
 
 The type in dataSet is SimpleTerminalGroupApkDTO. And the structure like below.
 
-| Name           | Type                     | Description                                                  |
-| :------------- | :----------------------- | :----------------------------------------------------------- |
-| id             | Long                     | the id of terminal group apk                                 |
-| apkPackageName | String                   | the packageName of terminal group apk                        |
-| apkVersionName | String                   | the version name of terminal group apk                       |
-| apkVersionCode | Long                     | the version code of terminal group apk                       |
-| effectiveTime  | String                   |                                                              |
-| expiredTime    | String                   |                                                              |
-| installStartTime | String                 | the daily install start time, in HH:mm format                |
-| installEndTime | String                   | the daily install end time, in HH:mm format                  |
-| installWeeklyDay | String                 | the days for installation: 1=Sunday, ..., 7=Saturday, separated by ',' |
-| updatedDate    | String                   |                                                              |
+| Name           | Type                     | Description                                                                                                      |
+| :------------- | :----------------------- |:-----------------------------------------------------------------------------------------------------------------|
+| id             | Long                     | the id of terminal group apk                                                                                     |
+| apkPackageName | String                   | the packageName of terminal group apk                                                                            |
+| apkVersionName | String                   | the version name of terminal group apk                                                                           |
+| apkVersionCode | Long                     | the version code of terminal group apk                                                                           |
+| effectiveTime  | String                   |                                                                                                                  |
+| expiredTime    | String                   |                                                                                                                  |
+| installStartTime | String                 | the daily install start time, in HH:mm:ss format                                                                 |
+| installEndTime | String                   | the daily install end time, in HH:mm:ss format                                                                   |
+| installWeeklyDay | String                 | the days for installation: 1=Sunday, ..., 7=Saturday, separated by ','                                           |
+| updatedDate    | String                   |                                                                                                                  |
 | actionStatus   | int                      | the action status, value can be 0 and 1, please refer to [Action Status](APPENDIX.md#user-content-action-status) |
-| status         | String                   | the push status                                              |
-| pendingCount   | int                      |                                                              |
-| successCount   | int                      |                                                              |
-| failedCount    | int                      |                                                              |
-| filteredCount  | int                      |                                                              |
-| groupApkParam  | TerminalGroupApkParamDTO | the structure like below                                     |
+| status         | String                   | the push status                                                                                                  |
+| pendingCount   | int                      |                                                                                                                  |
+| successCount   | int                      |                                                                                                                  |
+| failedCount    | int                      |                                                                                                                  |
+| filteredCount  | int                      |                                                                                                                  |
+| groupApkParam  | TerminalGroupApkParamDTO | the structure like below                                                                                         |
+
+Note: in returned data installStartTime and installEndTime are in HH:mm:ss format (e.g. 08:30:00), while create requests use HH:mm (e.g. 08:30); installWeeklyDay uses 1 for Sunday through 7 for Saturday, with multiple days separated by ',' (e.g. 1,3,7).
 
 The type in data is TerminalGroupApkParamDTO. And the structure like below.
 
