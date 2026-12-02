@@ -84,6 +84,9 @@ Result<SimpleTerminalGroupApkDTO> result = terminalGroupApkApi.getTerminalGroupA
 		"apkPackageName": "com.baidu.tieba",
 		"pendingCount": 8,
 		"effectiveTime": 1576118640000,
+		"installStartTime": "08:30",
+		"installEndTime": "18:00",
+		"installWeeklyDay": "1,3,7",
 		"apkVersionCode": 167968776,
 		"successCount": 0,
 		"id": 1728,
@@ -178,6 +181,9 @@ Result<SimpleTerminalGroupApkDTO> result = terminalGroupApkApi.searchTerminalGro
 		"pendingCount": 0,
 		"apkVersionCode": 57,
 		"successCount": 0,
+		"installStartTime": "08:30",
+		"installEndTime": "18:00",
+		"installWeeklyDay": "1,3,7",
 		"id": 1644,
 		"updatedDate": 1562219872000,
 		"status": "P"
@@ -196,6 +202,9 @@ The type in dataSet is SimpleTerminalGroupApkDTO. And the structure like below.
 | apkVersionCode | Long                     | the version code of terminal group apk                       |
 | effectiveTime  | String                   |                                                              |
 | expiredTime    | String                   |                                                              |
+| installStartTime | String                 | the daily install start time, in HH:mm format                |
+| installEndTime | String                   | the daily install end time, in HH:mm format                  |
+| installWeeklyDay | String                 | the days for installation: 1=Sunday, ..., 7=Saturday, separated by ',' |
 | updatedDate    | String                   |                                                              |
 | actionStatus   | int                      | the action status, value can be 0 and 1, please refer to [Action Status](APPENDIX.md#user-content-action-status) |
 | status         | String                   | the push status                                              |

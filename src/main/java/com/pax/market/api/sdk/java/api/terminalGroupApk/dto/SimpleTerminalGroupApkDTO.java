@@ -31,6 +31,9 @@ public class SimpleTerminalGroupApkDTO implements Serializable {
     private Boolean wifiOnly;
     private Long effectiveTime;
     private Long expiredTime;
+    private String installStartTime;
+    private String installEndTime;
+    private String installWeeklyDay;
     private Long updatedDate;
     private int actionStatus;
     private String status;
@@ -102,6 +105,30 @@ public class SimpleTerminalGroupApkDTO implements Serializable {
 
     public void setExpiredTime(Long expiredTime) {
         this.expiredTime = expiredTime;
+    }
+
+    public String getInstallStartTime() {
+        return installStartTime;
+    }
+
+    public void setInstallStartTime(String installStartTime) {
+        this.installStartTime = installStartTime;
+    }
+
+    public String getInstallEndTime() {
+        return installEndTime;
+    }
+
+    public void setInstallEndTime(String installEndTime) {
+        this.installEndTime = installEndTime;
+    }
+
+    public String getInstallWeeklyDay() {
+        return installWeeklyDay;
+    }
+
+    public void setInstallWeeklyDay(String installWeeklyDay) {
+        this.installWeeklyDay = installWeeklyDay;
     }
 
     public Long getUpdatedDate() {
@@ -179,6 +206,9 @@ public class SimpleTerminalGroupApkDTO implements Serializable {
                 ", wifiOnly=" + wifiOnly +
                 ", effectiveTime=" + effectiveTime +
                 ", expiredTime=" + expiredTime +
+                ", installStartTime='" + installStartTime + '\'' +
+                ", installEndTime='" + installEndTime + '\'' +
+                ", installWeeklyDay='" + installWeeklyDay + '\'' +
                 ", updatedDate=" + updatedDate +
                 ", actionStatus=" + actionStatus +
                 ", status='" + status + '\'' +
