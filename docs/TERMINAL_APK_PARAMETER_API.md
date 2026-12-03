@@ -103,6 +103,7 @@ The type in dataSet is ApkParameterDTO. And the structure like below.
 | id                | Long   | The id of Apk parameter     |
 | name              | String | The name of Apk Parameter   |
 | paramTemplateName | String | The Apk param template name |
+| partialPid        | String | The parameter pids covered by this partial template, split by ','. Null or empty means a full parameter template |
 | createdDate       | Long   | Create record time          |
 | updatedDate       | Long   | Update record time          |
 | apk               | ApkDTO | App Info                    |
@@ -239,6 +240,7 @@ Structure of class CreateApkParameterRequest
 |parameters| Map\<String, String\> | true     |The parameter key and value, the key the PID in template|
 |base64FileParameters| List\<FileParameter\> | true     |The parameter of file type|
 |validateUndefinedParameter| Boolean | true     |       Whether to validate undefined parameters     |
+|partialPid| String | true     |The parameter pids which this template covers, split by ','. Omit or leave empty to create a full parameter template. Partial push must be enabled for both the marketplace and the app (refer to the `allowParamPartialPush` setting of the marketplace and the app) |
 
 Structure of class FileParameter
 
@@ -269,6 +271,24 @@ base64FileParameters.add(fileParameter);
 createApkParameterRequest.setBase64FileParameters(base64FileParameters);
 Result<String> result = terminalApkParameterApi.createApkParameter(createApkParameterRequest);
 ```
+
+Create a partial parameter template, only the pids in `partialPid` are contained in the template:
+
+```
+TerminalApkParameterApi terminalApkParameterApi = new TerminalApkParameterApi("https://api.whatspos.com/p-market-api", "YOUR_API_KEY", "YOUR_API_SECRET");
+CreateApkParameterRequest createApkParameterRequest = new CreateApkParameterRequest();
+createApkParameterRequest.setParamTemplateName("3243.xml");
+createApkParameterRequest.setName("testCreate3RD-partial-parameter");
+createApkParameterRequest.setPackageName("com.baidu.tieba");
+createApkParameterRequest.setVersion("10.3.8.30");
+createApkParameterRequest.setPartialPid("sys.cap.test01,sys.cap.test02");
+Map<String, String> parameters = new HashMap<String, String>();
+parameters.put("sys.cap.test01", "abc");
+createApkParameterRequest.setParameters(parameters);
+Result<String> result = terminalApkParameterApi.createApkParameter(createApkParameterRequest);
+```
+
+Note: `partialPid` is optional. When it is omitted or empty a full parameter template is created. When it is provided, partial parameter push must be enabled for both the marketplace and the app (the `allowParamPartialPush` setting), the pids must exist in the parameter template and the count must not exceed the configured limit.
 
 **Client side validation failed sample result(JSON formatted)**
 
@@ -307,6 +327,19 @@ Result<String> result = terminalApkParameterApi.createApkParameter(createApkPara
 > <font color=red>Exceed max counter (10) of file type parameters!</font>  
 > <font color=red>Exceed max size (500kb) per file type parameters!</font>
 
+**Possible business codes**
+
+|Business Code|Message|Description|
+|:---|:---|:---|
+|1002|Apk not found||
+|2028|Push template not found||
+|1272|Parameter template {0} not found|{0} is the template name|
+|3100|The marketplace doesn't support parameter partial push|Returned when `partialPid` is provided and the marketplace switch is off|
+|3101|Maximum limit exceeded. You can only select up to {0} parameters|Returned when the pid count in `partialPid` exceeds the configured limit|
+|3103|The app doesn't support parameter partial push|Returned when `partialPid` is provided and the app switch is off|
+|3104|Terminal task partial pid is invalid|Returned when `partialPid` contains a pid which doesn't exist in the parameter template|
+|3105|The PID in the partialPid and the parameters does not match|Returned when `partialPid` is empty after normalization or none of the pids exist in the parameter template|
+
 ### Update terminal apk parameter by id
 
 Update terminal apk parameter by id.
@@ -334,6 +367,8 @@ Structure of class UpdateApkParameterRequest
 |validateUndefinedParameter                   | Boolean               | true     |    Whether to validate undefined parameters |
 
 Note:UpdateApkParameterRequest cannot be empty or paramTemplateName and parameters cannot be empty at same time.
+
+Note: If the template is a partial template and the request switches `paramTemplateName`, the partial range (`partialPid`) is cleared and the template becomes a full template, because the old pids belong to the old parameter template. When `paramTemplateName` is not switched, the partial range is kept and only the parameters in the range are saved.
 
 **Sample codes**
 

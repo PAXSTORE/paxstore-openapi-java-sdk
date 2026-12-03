@@ -33,6 +33,7 @@ public class ApkParameterDTO implements Serializable {
     private ApkDTO apk;
     private String name;
     private String paramTemplateName;
+    private String partialPid;
     private Long createdDate;
     private Long updatedDate;
     private Boolean apkAvailable;
@@ -69,6 +70,14 @@ public class ApkParameterDTO implements Serializable {
         this.paramTemplateName = paramTemplateName;
     }
 
+    public String getPartialPid() {
+        return partialPid;
+    }
+
+    public void setPartialPid(String partialPid) {
+        this.partialPid = partialPid;
+    }
+
     public Long getCreatedDate() {
         return createdDate;
     }
@@ -100,6 +109,7 @@ public class ApkParameterDTO implements Serializable {
                 ", apk='" + apk + '\'' +
                 ", name='" + name + '\'' +
                 ", paramTemplateName='" + paramTemplateName + '\'' +
+                ", partialPid='" + partialPid + '\'' +
                 ", createdDate='" + createdDate + '\'' +
                 ", updatedDate=" + updatedDate +
                 ", apkAvailable=" + apkAvailable +

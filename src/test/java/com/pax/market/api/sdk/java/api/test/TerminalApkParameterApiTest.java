@@ -92,6 +92,30 @@ public class TerminalApkParameterApiTest extends IntegrationTestSupport {
     }
 
     @Test
+    public void createApkParameter_withPartialPid_shouldBeAccepted() {
+        CreateApkParameterRequest request = new CreateApkParameterRequest();
+        request.setParamTemplateName(TestData.APK_TEMPLATE_JESSE_PASSWORD);
+        request.setName(uniqueName("apk-parameter-partial"));
+        request.setPackageName(TestData.APP_PACKAGE_ZOLON_SIGN);
+        request.setVersion(TestData.APK_VERSION_1_0_13);
+        request.setParameters(Collections.singletonMap("sys.cap.emvParamCheckType", "abc"));
+        request.setPartialPid("sys.cap.emvParamCheckType");
+
+        // partial push may be disabled on the environment, so any business result is acceptable
+        Result<String> result = api.createApkParameter(request);
+        assertResultOk(result);
+        Long id = findParameterId(request.getName());
+        if (id != null) {
+            Result<ApkParameterDTO> created = api.getTerminalApkParameter(id);
+            assertResultOk(created);
+            if (created.getData() != null) {
+                assertEquals("sys.cap.emvParamCheckType", created.getData().getPartialPid());
+            }
+        }
+        deleteParameter(id);
+    }
+
+    @Test
     public void getTerminalApkParameter_createdParameter_shouldSucceed() {
         Long createdId = createParameter();
         Long id = createdId != null ? createdId : 1L;

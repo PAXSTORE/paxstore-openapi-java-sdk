@@ -40,6 +40,12 @@ public class CreateApkParameterRequest implements Serializable {
 
     private Boolean validateUndefinedParameter;
 
+    /**
+     * The parameter pids covered by this template, split by ','. Null or empty means a full
+     * parameter template.
+     */
+    private String partialPid;
+
 
 
     public String getPackageName() {
@@ -96,5 +102,13 @@ public class CreateApkParameterRequest implements Serializable {
 
     public void setValidateUndefinedParameter(Boolean validateUndefinedParameter) {
         this.validateUndefinedParameter = validateUndefinedParameter;
+    }
+
+    public String getPartialPid() {
+        return partialPid;
+    }
+
+    public void setPartialPid(String partialPid) {
+        this.partialPid = partialPid;
     }
 }
