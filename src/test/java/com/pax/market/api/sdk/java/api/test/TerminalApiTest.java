@@ -314,6 +314,17 @@ public class TerminalApiTest {
 	}
 
 	@Test
+	public void testGetTerminalFactoryResetResult() {
+		Result<TerminalFactoryResetResultDTO> result = terminalApi.getTerminalFactoryResetResult(terminalId);
+		logger.debug("Result of get terminal factory reset result {}",result.toString());
+		Assert.assertTrue(result.getBusinessCode() == 0 || result.getBusinessCode() == 15103);
+		if (result.getBusinessCode() == 0) {
+			Assert.assertNotNull(result.getData());
+			Assert.assertTrue(result.getData().getStatus() >= 0 && result.getData().getStatus() <= 4);
+		}
+	}
+
+	@Test
 	public void testGetTerminalNetwork(){
 		Result<TerminalNetworkDTO> result = terminalApi.getTerminalNetwork("TEST8000999","BTG7KFTY");
 		logger.debug("Result of get Terminal network: {}",result.toString());
@@ -427,6 +438,17 @@ public class TerminalApiTest {
 		Result<String> result = terminalApi.pushCmdToTerminalBySn(serialNo, TerminalApi.TerminalPushCmd.Lock, true);
 		logger.debug("Result of cancel terminal action by sn {}",result.toString());
 		Assert.assertEquals(0, result.getBusinessCode());
+	}
+
+	@Test
+	public void testGetTerminalFactoryResetResultBySn() {
+		Result<TerminalFactoryResetResultDTO> result = terminalApi.getTerminalFactoryResetResultBySn(serialNo);
+		logger.debug("Result of get terminal factory reset result by sn {}",result.toString());
+		Assert.assertTrue(result.getBusinessCode() == 0 || result.getBusinessCode() == 15103);
+		if (result.getBusinessCode() == 0) {
+			Assert.assertNotNull(result.getData());
+			Assert.assertTrue(result.getData().getStatus() >= 0 && result.getData().getStatus() <= 4);
+		}
 	}
 
 	@Test

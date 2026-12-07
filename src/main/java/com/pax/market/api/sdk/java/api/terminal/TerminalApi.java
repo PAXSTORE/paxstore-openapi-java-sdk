@@ -96,6 +96,8 @@ public class TerminalApi extends BaseThirdPartySysApi {
     protected static final String GET_TERMINAL_PED_STATUS_URL_BY_SN = "/v1/3rdsys/terminal/ped";
 
     protected static final String PUSH_TERMINAL_ACTION_URL_BY_SN = "/v1/3rdsys/terminal/operation";
+    protected static final String GET_TERMINAL_FACTORY_RESET_URL = "/v1/3rdsys/terminals/{terminalId}/factory-reset";
+    protected static final String GET_TERMINAL_FACTORY_RESET_URL_BY_SN = "/v1/3rdsys/terminal/factory-reset";
     protected static final String PUSH_TERMINAL_MESSAGE = "/v1/3rdsys/terminals/{terminalId}/push/message";
     protected static final String PUSH_TERMINAL_MESSAGE_BY_SN = "/v1/3rdsys/terminal/push/message";
     protected static final String GET_TERMINAL_SYSTEM_USAGE_BY_ID = "/v1/3rdsys/terminals/{terminalId}/system/usage";
@@ -698,6 +700,58 @@ public class TerminalApi extends BaseThirdPartySysApi {
         request.addRequestParam("cancel", String.valueOf(cancel));
         EmptyResponse emptyResponse =  EnhancedJsonUtils.fromJson(client.execute(request), EmptyResponse.class);
         return  new Result<>(emptyResponse);
+    }
+
+
+    /**
+     * Get the execution result of the latest factory reset task of the terminal.
+     * <p>
+     * The returned status is 0(Not started, limited tasks are classified as not started),
+     * 1(Started), 2(Success), 3(Failed, filtered and cancelled tasks are classified as failed)
+     * or 4(Waiting); remark is only returned when the task failed and the terminal uploaded a
+     * reason. If the terminal has no factory reset task record, business code 15103 is returned.
+     *
+     * @param terminalId the terminal id
+     * @return the factory reset execution result
+     */
+    public Result<TerminalFactoryResetResultDTO> getTerminalFactoryResetResult(Long terminalId) {
+        logger.debug("terminalId = {}", terminalId);
+        List<String> validationErrs = Validators.validateId(terminalId, "parameter.id.invalid", "terminalId");
+        if (!validationErrs.isEmpty()) {
+            return new Result<>(validationErrs);
+        }
+        ThirdPartySysApiClient client = new ThirdPartySysApiClient(getBaseUrl(), getApiKey(), getApiSecret());
+        SdkRequest request = createSdkRequest(GET_TERMINAL_FACTORY_RESET_URL.replace("{terminalId}", terminalId.toString()));
+        request.setRequestMethod(RequestMethod.GET);
+        request.addHeader(Constants.CONTENT_TYPE, Constants.CONTENT_TYPE_JSON);
+        TerminalFactoryResetResultResponse response = EnhancedJsonUtils.fromJson(client.execute(request), TerminalFactoryResetResultResponse.class);
+        return new Result<>(response);
+    }
+
+    /**
+     * Get the execution result of the latest factory reset task of the terminal by serialNo.
+     * <p>
+     * The returned status is 0(Not started, limited tasks are classified as not started),
+     * 1(Started), 2(Success), 3(Failed, filtered and cancelled tasks are classified as failed)
+     * or 4(Waiting); remark is only returned when the task failed and the terminal uploaded a
+     * reason. If the terminal has no factory reset task record, business code 15103 is returned.
+     *
+     * @param serialNo the terminal serialNo
+     * @return the factory reset execution result
+     */
+    public Result<TerminalFactoryResetResultDTO> getTerminalFactoryResetResultBySn(String serialNo) {
+        logger.debug("serialNo = {}", serialNo);
+        List<String> validationErrs = Validators.validateStr(serialNo, "parameter.not.empty", "serialNo");
+        if (!validationErrs.isEmpty()) {
+            return new Result<>(validationErrs);
+        }
+        ThirdPartySysApiClient client = new ThirdPartySysApiClient(getBaseUrl(), getApiKey(), getApiSecret());
+        SdkRequest request = createSdkRequest(GET_TERMINAL_FACTORY_RESET_URL_BY_SN);
+        request.setRequestMethod(RequestMethod.GET);
+        request.addHeader(Constants.CONTENT_TYPE, Constants.CONTENT_TYPE_JSON);
+        request.addRequestParam("serialNo", StringUtils.trim(serialNo));
+        TerminalFactoryResetResultResponse response = EnhancedJsonUtils.fromJson(client.execute(request), TerminalFactoryResetResultResponse.class);
+        return new Result<>(response);
     }
 
 

@@ -3111,6 +3111,154 @@ Result<String> cancelResult = terminalApi.pushCmdToTerminalBySn(serialNo, Termin
 | 15102         | Terminal factory reset in progress      |             |
 
 
+### Get Factory Reset Result
+
+Get the execution result of the latest remote factory reset task of the terminal.
+
+**API**
+
+```
+public Result<TerminalFactoryResetResultDTO> getTerminalFactoryResetResult(Long terminalId)
+```
+
+**Input parameter(s) description**
+
+| Parameter Name | Type | Nullable | Description    |
+| :------------- | :--- | :------- | :------------- |
+| terminalId     | Long | false    | Terminal's id. |
+
+**Status values**
+
+| Status | Description                                                       |
+| :----- | :---------------------------------------------------------------- |
+| 0      | Not started (limited tasks are classified as not started)         |
+| 1      | Started                                                           |
+| 2      | Success                                                           |
+| 3      | Failed (filtered and cancelled tasks are classified as failed)    |
+| 4      | Waiting                                                           |
+
+> `remark` (the failure reason reported by the terminal) is returned only when `status` is 3 and the terminal has uploaded a reason.
+
+**Sample codes**
+
+```
+TerminalApi terminalApi = new TerminalApi("https://api.whatspos.com/p-market-api", "RCA9MDH6YN3WSSGPW6TJ", "TUNLDZVZECHNKZ4FW07XFCKN2W0N8ZDEA5ENKZYN");
+Result<TerminalFactoryResetResultDTO> result = terminalApi.getTerminalFactoryResetResult(1000000000L);
+```
+
+**Client side validation failed sample result(JSON formatted)**
+
+```
+{
+	"businessCode": -1,
+	"validationErrors": ["Parameter terminalId cannot be null and cannot be less than 1!"]
+}
+```
+
+**Server side validation failed sample result(JSON formatted)**
+
+```
+{
+	"businessCode": 15103,
+	"message": "Terminal factory reset task not found"
+}
+```
+
+**Successful sample result(JSON formatted)**
+
+```
+{
+	"businessCode": 0,
+	"data": {
+		"status": 3,
+		"remark": "Factory reset failed"
+	}
+}
+```
+
+**Possible business codes**
+
+| Business Code | Message                               | Description |
+| :------------ | :------------------------------------ | :---------- |
+| 135           | Request parameter is missing or invalid |           |
+| 997           | Malformed or illegal request          |             |
+| 1800          | Terminal not found                    |             |
+| 15103         | Terminal factory reset task not found |             |
+
+### Get Factory Reset Result by serialNo
+
+Get the execution result of the latest remote factory reset task of the terminal by serialNo.
+
+**API**
+
+```
+public Result<TerminalFactoryResetResultDTO> getTerminalFactoryResetResultBySn(String serialNo)
+```
+
+**Input parameter(s) description**
+
+| Parameter Name | Type   | Nullable | Description          |
+| :------------- | :----- | :------- | :------------------- |
+| serialNo       | String | false    | Terminal's serialNo. |
+
+**Status values**
+
+| Status | Description                                                       |
+| :----- | :---------------------------------------------------------------- |
+| 0      | Not started (limited tasks are classified as not started)         |
+| 1      | Started                                                           |
+| 2      | Success                                                           |
+| 3      | Failed (filtered and cancelled tasks are classified as failed)    |
+| 4      | Waiting                                                           |
+
+> `remark` (the failure reason reported by the terminal) is returned only when `status` is 3 and the terminal has uploaded a reason.
+
+**Sample codes**
+
+```
+TerminalApi terminalApi = new TerminalApi("https://api.whatspos.com/p-market-api", "RCA9MDH6YN3WSSGPW6TJ", "TUNLDZVZECHNKZ4FW07XFCKN2W0N8ZDEA5ENKZYN");
+Result<TerminalFactoryResetResultDTO> result = terminalApi.getTerminalFactoryResetResultBySn("SN020212");
+```
+
+**Client side validation failed sample result(JSON formatted)**
+
+```
+{
+	"businessCode": -1,
+	"validationErrors": ["Parameter serialNo cannot be empty!"]
+}
+```
+
+**Server side validation failed sample result(JSON formatted)**
+
+```
+{
+	"businessCode": 15103,
+	"message": "Terminal factory reset task not found"
+}
+```
+
+**Successful sample result(JSON formatted)**
+
+```
+{
+	"businessCode": 0,
+	"data": {
+		"status": 2
+	}
+}
+```
+
+**Possible business codes**
+
+| Business Code | Message                               | Description |
+| :------------ | :------------------------------------ | :---------- |
+| 135           | Request parameter is missing or invalid |           |
+| 997           | Malformed or illegal request          |             |
+| 1800          | Terminal not found                    |             |
+| 1802          | Terminal SN is mandatory              |             |
+| 15103         | Terminal factory reset task not found |             |
+
 ### Get terminal network information
 
 Get terminal network information by terminal serialNo or tid.
