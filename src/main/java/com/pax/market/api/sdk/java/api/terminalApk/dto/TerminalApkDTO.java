@@ -22,6 +22,9 @@ public class TerminalApkDTO implements Serializable {
     private Boolean wifiOnly;
     private Long effectiveTime;
     private Long expiredTime;
+    private String installStartTime;
+    private String installEndTime;
+    private String installWeeklyDay;
     private String status;
     private int actionStatus;
     private Long actionTime;
@@ -108,6 +111,30 @@ public class TerminalApkDTO implements Serializable {
         this.expiredTime = expiredTime;
     }
 
+    public String getInstallStartTime() {
+        return installStartTime;
+    }
+
+    public void setInstallStartTime(String installStartTime) {
+        this.installStartTime = installStartTime;
+    }
+
+    public String getInstallEndTime() {
+        return installEndTime;
+    }
+
+    public void setInstallEndTime(String installEndTime) {
+        this.installEndTime = installEndTime;
+    }
+
+    public String getInstallWeeklyDay() {
+        return installWeeklyDay;
+    }
+
+    public void setInstallWeeklyDay(String installWeeklyDay) {
+        this.installWeeklyDay = installWeeklyDay;
+    }
+
     public String getStatus() {
         return status;
     }
@@ -161,6 +188,9 @@ public class TerminalApkDTO implements Serializable {
                 ", wifiOnly=" + wifiOnly +
                 ", effectiveTime=" + effectiveTime +
                 ", expiredTime=" + expiredTime +
+                ", installStartTime='" + installStartTime + '\'' +
+                ", installEndTime='" + installEndTime + '\'' +
+                ", installWeeklyDay='" + installWeeklyDay + '\'' +
                 ", status='" + status + '\'' +
                 ", actionStatus=" + actionStatus +
                 ", actionTime=" + actionTime +

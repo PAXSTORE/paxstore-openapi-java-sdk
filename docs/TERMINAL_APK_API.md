@@ -50,8 +50,13 @@ Structure of class TerminalCreateRequest
 | wifiOnly                  | Boolean               | true     | Whether to download over Wi-Fi or Cable network only, don’t allow to download over the cellular network                                                                                                                                                                                                                                             |
 | effectiveTime             | Date                  | true     | The time when to start the push task                                                                                                                                                                                                                                                                                                                |
 | expiredTime               | Date                  | true     | The time when to stop the push task                                                                                                                                                                                                                                                                                                                 |
+| installStartTime          | String                | true     | The daily start time for installation, in HH:mm format                                                                                                                                                                                                                                                                                              |
+| installEndTime            | String                | true     | The daily end time for installation, in HH:mm format                                                                                                                                                                                                                                                                                                |
+| installWeeklyDay          | String                | true     | Days of the week for installation: Sunday=1, Monday=2, ..., Saturday=7; multiple days separated by ','                                                                                                                                                                                                                                              |
 | validateUndefinedParameter  | Boolean               | true     | Whether to validate undefined parameters                                                                                                                                                                                                                                                                                                              |
 | launcher                   | Boolean               | true     | Whether to set the app as the terminal default launcher                                                                                                                                                                                                                                                                                             |
+
+Note: installStartTime and installEndTime are in HH:mm format (e.g. 08:30). installWeeklyDay uses 1 for Sunday through 7 for Saturday (1=Sunday, 2=Monday, 3=Tuesday, 4=Wednesday, 5=Thursday, 6=Friday, 7=Saturday), and multiple days are separated by ',' (e.g. 1,3,7).
 
 Structure of class FileParameter
 
@@ -66,10 +71,13 @@ Note: tid and serialNo cannot be empty at same time.
 **Sample codes**
 
 ```
-TerminalApkApi terminalApkApi = new TerminalApkApi("https://api.whatspos.com/p-market-api", "RCA9MDH6YN3WSSGPW6TJ", "TUNLDZVZECHNKZ4FW07XFCKN2W0N8ZDEA5ENKZYN");
+TerminalApkApi terminalApkApi = new TerminalApkApi("https://api.whatspos.com/p-market-api", "YOUR_API_KEY", "YOUR_API_SECRET");
 CreateTerminalApkRequest createTerminalApkRequest = new CreateTerminalApkRequest();
 createTerminalApkRequest.setTid("ABC09098989");
 createTerminalApkRequest.setPackageName("com.baidu.map");
+createTerminalApkRequest.setInstallStartTime("08:30");
+createTerminalApkRequest.setInstallEndTime("18:00");
+createTerminalApkRequest.setInstallWeeklyDay("1,3,7");
 createTerminalApkRequest.setTemplateName("template_map");
 Map<String, String> parameters = new HashMap<String, String>();
 parameters.put("PID.locationCode", "cn_js_sz");
@@ -178,8 +186,13 @@ Structure of class CreateTerminalApkPartialParamRequest
 | wifiOnly                   | Boolean               | true     | Whether to download over Wi-Fi or Cable network only, don’t allow to download over the cellular network                                                                                                                                                                                                                                            |
 | effectiveTime              | Date                  | true     | The time when to start the push task                                                                                                                                                                                                                                                                                                               |
 | expiredTime                | Date                  | true     | The time when to stop the push task                                                                                                                                                                                                                                                                                                                |
+| installStartTime           | String                | true     | The daily start time for installation, in HH:mm format                                                                                                                                                                                                                                                                                             |
+| installEndTime             | String                | true     | The daily end time for installation, in HH:mm format                                                                                                                                                                                                                                                                                               |
+| installWeeklyDay           | String                | true     | Days of the week for installation: Sunday=1, Monday=2, ..., Saturday=7; multiple days separated by ','                                                                                                                                                                                                                                             |
 | partialPid                 | String                | false    | The parameter pid which you want to push, split by ','                                                                                                                                                                                                                                                                                             |
 | validateUndefinedParameter | Boolean               | true     | Whether to validate undefined parameters                                                                                                                                                                                                                                                                                                           |
+
+Note: installStartTime and installEndTime are in HH:mm format (e.g. 08:30). installWeeklyDay uses 1 for Sunday through 7 for Saturday (1=Sunday, 2=Monday, 3=Tuesday, 4=Wednesday, 5=Thursday, 6=Friday, 7=Saturday), and multiple days are separated by ',' (e.g. 1,3,7).
 
 Structure of class FileParameter
 
@@ -194,7 +207,7 @@ Note: tid and serialNo cannot be empty at same time.
 **Sample codes**
 
 ```
-TerminalApkApi terminalApkApi = new TerminalApkApi("https://api.whatspos.com/p-market-api", "RCA9MDH6YN3WSSGPW6TJ", "TUNLDZVZECHNKZ4FW07XFCKN2W0N8ZDEA5ENKZYN");
+TerminalApkApi terminalApkApi = new TerminalApkApi("https://api.whatspos.com/p-market-api", "YOUR_API_KEY", "YOUR_API_SECRET");
 CreateTerminalApkPartialParamRequest createTerminalApkRequest = new CreateTerminalApkPartialParamRequest();
 createTerminalApkRequest.setTid("ABC09098989");
 createTerminalApkRequest.setPackageName("com.baidu.map");
@@ -315,7 +328,7 @@ public Result<TerminalApkDTO> searchTerminalApk(int pageNo, int pageSize, Search
 **Sample codes**
 
 ```
-TerminalApkApi terminalApkApi = new TerminalApkApi("https://api.whatspos.com/p-market-api", "RCA9MDH6YN3WSSGPW6TJ", "TUNLDZVZECHNKZ4FW07XFCKN2W0N8ZDEA5ENKZYN");
+TerminalApkApi terminalApkApi = new TerminalApkApi("https://api.whatspos.com/p-market-api", "YOUR_API_KEY", "YOUR_API_SECRET");
 String terminalTid = "LNFAJ1HC";
 String testPackageName = "com.orange.onekeylockscreen";
 
@@ -364,6 +377,9 @@ Result<TerminalApkDTO> result = terminalApkApi.searchTerminalApk(1,1,TerminalApk
                 "forceUpdate": false,
                 "wifiOnly": false,
                 "effectiveTime": 1750663260000,
+                "installStartTime": "08:30:00",
+                "installEndTime": "18:00:00",
+                "installWeeklyDay": "1,3,7",
                 "status": "A",
                 "actionStatus": 2,
                 "actionTime": 1750663329000,
@@ -384,16 +400,19 @@ Result<TerminalApkDTO> result = terminalApkApi.searchTerminalApk(1,1,TerminalApk
 
 The type in dataSet is TerminalApkDTO. And the structure like below.
 
-| Name             | Type                | Description                                                  |
-| :--------------- | :------------------ | :----------------------------------------------------------- |
-| id               | Long                | the id of terminal apk                                       |
-| apkPackageName   | String              | the packageName of apk                                       |
-| apkVersionName   | String              | the version name of apk                                      |
-| apkVersionCode   | Long                | the version code of apk                                      |
-| terminalSN       | String              | the serialNo of terminal                                     |
-| status           | String              | the status of terminal apk, value can be one of A(Active) and S(Suspend) |
+| Name             | Type                | Description                                                                   |
+| :--------------- | :------------------ |:------------------------------------------------------------------------------|
+| id               | Long                | the id of terminal apk                                                        |
+| apkPackageName   | String              | the packageName of apk                                                        |
+| apkVersionName   | String              | the version name of apk                                                       |
+| apkVersionCode   | Long                | the version code of apk                                                       |
+| terminalSN       | String              | the serialNo of terminal                                                      |
+| status           | String              | the status of terminal apk, value can be one of A(Active) and S(Suspend)      |
 | actionStatus     | String              | the action status, please refer to [Action Status](APPENDIX.md#action-status) |
-| terminalApkParam | TerminalApkParamDTO | the apk parameter task information                           |
+| installStartTime | String              | the daily install start time, in HH:mm:ss format                              |
+| installEndTime   | String              | the daily install end time, in HH:mm:ss format                                |
+| installWeeklyDay | String              | the days for installation: 1=Sunday, ..., 7=Saturday, separated by ','        |
+| terminalApkParam | TerminalApkParamDTO | the apk parameter task information                                            |
 
 The type in dataSet is TerminalApkParamDTO. And the structure like below.
 
@@ -431,7 +450,7 @@ public Result<TerminalApkDTO> getTerminalApk(Long terminalApkId, List<String> pi
 **Sample codes**
 
 ```
-TerminalApkApi terminalApkApi = new TerminalApkApi("https://api.whatspos.com/p-market-api", "RCA9MDH6YN3WSSGPW6TJ", "TUNLDZVZECHNKZ4FW07XFCKN2W0N8ZDEA5ENKZYN");
+TerminalApkApi terminalApkApi = new TerminalApkApi("https://api.whatspos.com/p-market-api", "YOUR_API_KEY", "YOUR_API_SECRET");
 Result<TerminalApkDTO> result = terminalApkApi.getTerminalApk(17850L);
 
 List<String> pidList = new ArrayList<>();
@@ -470,6 +489,9 @@ Result<TerminalApkDTO> result = terminalApkApi.getTerminalApk(17850L, pidList);
 		"apkVersionName": "7.5.0",
 		"apkVersionCode": "75",
 		"terminalSN": "87879696",
+		"installStartTime": "08:30:00",
+		"installEndTime": "18:00:00",
+		"installWeeklyDay": "1,3,7",
 		"status": "A",
 		"actionStatus": 2,
 		"errorCode": 0
@@ -480,16 +502,21 @@ Result<TerminalApkDTO> result = terminalApkApi.getTerminalApk(17850L, pidList);
 <br>
 The type of data is TerminalApkDTO, and the structure shows below.
 
-| Name           | Type   | Description                                                  |
-| :------------- | :----- | :----------------------------------------------------------- |
-| id             | Long   | the id of terminal apk                                       |
-| apkPackageName | String | the packageName of apk                                       |
-| apkVersionName | String | the version name of apk                                      |
-| apkVersionCode | Long   | the version code of apk                                      |
-| terminalSN     | String | the serialNo of terminal                                     |
-| status         | String | the status of terminal apk, value can be one of A(Active) and S(Suspend) |
-| actionStatus   | String | the action status, please refer to [Action Status](APPENDIX.md#action-status) |
+| Name           | Type   | Description                                                                          |
+| :------------- | :----- |:-------------------------------------------------------------------------------------|
+| id             | Long   | the id of terminal apk                                                               |
+| apkPackageName | String | the packageName of apk                                                               |
+| apkVersionName | String | the version name of apk                                                              |
+| apkVersionCode | Long   | the version code of apk                                                              |
+| terminalSN     | String | the serialNo of terminal                                                             |
+| status         | String | the status of terminal apk, value can be one of A(Active) and S(Suspend)             |
+| actionStatus   | String | the action status, please refer to [Action Status](APPENDIX.md#action-status)        |
 | errorCode      | int    | the error code, please refer to [Action Error Codes](APPENDIX.md#action-error-codes) |
+| installStartTime | String | the daily install start time, in HH:mm:ss format                                     |
+| installEndTime | String | the daily install end time, in HH:mm:ss format                                       |
+| installWeeklyDay | String | the days for installation: 1=Sunday, ..., 7=Saturday, separated by ','               |
+
+Note: in returned data installStartTime and installEndTime are in HH:mm:ss format (e.g. 08:30:00), while create requests use HH:mm (e.g. 08:30); installWeeklyDay uses 1 for Sunday through 7 for Saturday, with multiple days separated by ',' (e.g. 1,3,7).
 
 **Possible client validation errors**
 
@@ -532,7 +559,7 @@ Note: tid and serialNo cannot be empty at same time.
 **Sample codes**
 
 ```
-TerminalApkApi terminalApkApi = new TerminalApkApi("https://api.whatspos.com/p-market-api", "RCA9MDH6YN3WSSGPW6TJ", "TUNLDZVZECHNKZ4FW07XFCKN2W0N8ZDEA5ENKZYN");
+TerminalApkApi terminalApkApi = new TerminalApkApi("https://api.whatspos.com/p-market-api", "YOUR_API_KEY", "YOUR_API_SECRET");
 UpdateTerminalApkRequest disableTerminalApkRequest = new UpdateTerminalApkRequest();
 disableTerminalApkRequest.setTid("ABC09098989");
 disableTerminalApkRequest.setPackageName("com.baidu.map");
@@ -613,7 +640,7 @@ Note: tid and serialNo cannot be empty at same time.
 **Sample codes**
 
 ```
-TerminalApkApi terminalApkApi = new TerminalApkApi("https://api.whatspos.com/p-market-api", "RCA9MDH6YN3WSSGPW6TJ", "TUNLDZVZECHNKZ4FW07XFCKN2W0N8ZDEA5ENKZYN");
+TerminalApkApi terminalApkApi = new TerminalApkApi("https://api.whatspos.com/p-market-api", "YOUR_API_KEY", "YOUR_API_SECRET");
 UpdateTerminalApkRequest uninstallApkRequest = new UpdateTerminalApkRequest();
 uninstallApkRequest.setTid("ABC09098989");
 uninstallApkRequest.setPackageName("com.baidu.map");
@@ -683,7 +710,7 @@ public Result<String> deleteTerminalApk(Long terminalApkId)
 **Sample codes**
 
 ```
-TerminalApkApi terminaApkApi = new TerminalApkApi("https://api.whatspos.com/p-market-api", "RCA9MDH6YN3WSSGPW6TJ", "TUNLDZVZECHNKZ4FW07XFCKN2W0N8ZDEA5ENKZYN");
+TerminalApkApi terminaApkApi = new TerminalApkApi("https://api.whatspos.com/p-market-api", "YOUR_API_KEY", "YOUR_API_SECRET");
 Result<String> result = terminaApkApi.deleteTerminalApk(1743L);
 ```
 

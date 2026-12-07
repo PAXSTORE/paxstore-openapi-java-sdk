@@ -39,7 +39,7 @@ public Result<EmmDeviceDashboardDetailDTO> getEmmDeviceDashboardDetail(Long devi
 **Sample codes**
 
 ```
-EmmAppApi emmAppApi = new  EmmAppApi("https://api.whatspos.com/p-market-api", "RCA9MDH6YN3WSSGPW6TJ", "TUNLDZVZECHNKZ4FW07XFCKN2W0N8ZDEA5ENKZYN");
+EmmAppApi emmAppApi = new  EmmAppApi("https://api.whatspos.com/p-market-api", "YOUR_API_KEY", "YOUR_API_SECRET");
 Result<EmmDeviceDashboardDetailDTO> result = emmDeviceDetailApi.getEmmDeviceDashboardDetail(1644892713386019L);
 ```
 
@@ -86,12 +86,12 @@ Result<EmmDeviceDashboardDetailDTO> result = emmDeviceDetailApi.getEmmDeviceDash
 The type in dataSet is EmmDeviceDashboardDetailDTO. The structure like below.
 
 
-| Property Name | Type   | Description                                  |
-| :-------------- | :------- | :--------------------------------------------- |
-| terminalId    | Long   | The id of AirEMM device                         |
-| key           | String | The key of AirEMM device dashboard detail       |
-| value         | String | The value of AirEMM device dashboard detail     |
-| syncDate      | Date   | The sync date of AirEMM device dashboard detail |
+| Property Name | Type   | Description                                                                                                                                                                                                                                                                                                       |
+| :-------------- | :------- |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| terminalId    | Long   | The id of AirEMM device                                                                                                                                                                                                                                                                                           |
+| key           | String | Detail metric key. Possible values: RAM_TOTAL, IMEI, REAL_SIZE_Y, REAL_SIZE_X, OS_VERSION, NETWORK, NETWORK_IP, SIM, STORAGE_TOTAL, BLUETOOTH_SWITCH, GPS_SWITCH, EMM_PHONE_NO_1, EMM_PHONE_NO_2, ICCID_1, ICCID_2, CARRIER_NAME_1, CARRIER_NAME_2, EMM_DEVICE_RISK, EMM_DEVICE_BUILD_NUMBER, CELL_ID, SIM_SIGNAL |
+| value         | String | The value of AirEMM device dashboard detail                                                                                                                                                                                                                                                                       |
+| syncDate      | Date   | The sync date of AirEMM device dashboard detail                                                                                                                                                                                                                                                                   |
 
 **Possible client validation errors**
 
@@ -127,7 +127,7 @@ public Result<EmmDeviceDashboardMonitorDTO> getEmmDeviceDashboardMonitor(Long de
 **Sample codes**
 
 ```
-EmmAppApi emmAppApi = new  EmmAppApi("https://api.whatspos.com/p-market-api", "RCA9MDH6YN3WSSGPW6TJ", "TUNLDZVZECHNKZ4FW07XFCKN2W0N8ZDEA5ENKZYN");
+EmmAppApi emmAppApi = new  EmmAppApi("https://api.whatspos.com/p-market-api", "YOUR_API_KEY", "YOUR_API_SECRET");
 Result<EmmDeviceDashboardMonitorDTO> result = emmDeviceDetailApi.getEmmDeviceDashboardMonitor(1644892713386019L);
 ```
 
@@ -212,7 +212,7 @@ Result<EmmDeviceInstalledAppDTO> searchDeviceInstalledApp(int pageNo, int pageSi
 **Sample codes**
 
 ```
-EmmAppApi emmAppApi = new  EmmAppApi("https://api.whatspos.com/p-market-api", "RCA9MDH6YN3WSSGPW6TJ", "TUNLDZVZECHNKZ4FW07XFCKN2W0N8ZDEA5ENKZYN");
+EmmAppApi emmAppApi = new  EmmAppApi("https://api.whatspos.com/p-market-api", "YOUR_API_KEY", "YOUR_API_SECRET");
 Result<EmmDeviceInstalledAppDTO> result = emmDeviceDetailApi.searchDeviceInstalledApp(1, 5, EmmDeviceDetailApi.EmmDeviceInstalledAppOrderBy.AppInstallTime_asc, 1644892713386019L);
 ```
 
@@ -317,7 +317,7 @@ public Result<EmmDeviceLocationDTO> getEmmDeviceLocation(Long deviceId)
 **Sample codes**
 
 ```
-EmmAppApi emmAppApi = new  EmmAppApi("https://api.whatspos.com/p-market-api", "RCA9MDH6YN3WSSGPW6TJ", "TUNLDZVZECHNKZ4FW07XFCKN2W0N8ZDEA5ENKZYN");
+EmmAppApi emmAppApi = new  EmmAppApi("https://api.whatspos.com/p-market-api", "YOUR_API_KEY", "YOUR_API_SECRET");
 Result<EmmDeviceLocationDTO> result = emmDeviceDetailApi.getEmmDeviceLocation(1644892713386019L);
 ```
 

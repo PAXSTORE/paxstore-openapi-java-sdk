@@ -38,7 +38,7 @@ Get terminal group apk by groupApkId and pidList
 **Sample codes**
 
 ```
-TerminalGroupApkApi terminalGroupApkApi = new TerminalGroupApkApi("https://api.whatspos.com/p-market-api", "RCA9MDH6YN3WSSGPW6TJ", "TUNLDZVZECHNKZ4FW07XFCKN2W0N8ZDEA5ENKZYN");
+TerminalGroupApkApi terminalGroupApkApi = new TerminalGroupApkApi("https://api.whatspos.com/p-market-api", "YOUR_API_KEY", "YOUR_API_SECRET");
 List<String> pidList = new ArrayList<>();
 pidList.add("sys.cap.test01");
 pidList.add("sys.cap.test02");
@@ -84,6 +84,9 @@ Result<SimpleTerminalGroupApkDTO> result = terminalGroupApkApi.getTerminalGroupA
 		"apkPackageName": "com.baidu.tieba",
 		"pendingCount": 8,
 		"effectiveTime": 1576118640000,
+		"installStartTime": "08:30:00",
+		"installEndTime": "18:00:00",
+		"installWeeklyDay": "1,3,7",
 		"apkVersionCode": 167968776,
 		"successCount": 0,
 		"id": 1728,
@@ -130,7 +133,7 @@ public Result<SimpleTerminalGroupApkDTO> searchTerminalGroupApk(int pageNo, int 
 **Sample codes**
 
 ```
-TerminalGroupApkApi terminalGroupApkApi = new TerminalGroupApkApi("https://api.whatspos.com/p-market-api", "RCA9MDH6YN3WSSGPW6TJ", "TUNLDZVZECHNKZ4FW07XFCKN2W0N8ZDEA5ENKZYN");
+TerminalGroupApkApi terminalGroupApkApi = new TerminalGroupApkApi("https://api.whatspos.com/p-market-api", "YOUR_API_KEY", "YOUR_API_SECRET");
 Result<SimpleTerminalGroupApkDTO> result = terminalGroupApkApi.searchTerminalGroupApk(1,1, TerminalGroupApkApi.SearchOrderBy.CreatedDate_asc,16526L,true,null,null);
 ```
 
@@ -178,6 +181,9 @@ Result<SimpleTerminalGroupApkDTO> result = terminalGroupApkApi.searchTerminalGro
 		"pendingCount": 0,
 		"apkVersionCode": 57,
 		"successCount": 0,
+		"installStartTime": "08:30:00",
+		"installEndTime": "18:00:00",
+		"installWeeklyDay": "1,3,7",
 		"id": 1644,
 		"updatedDate": 1562219872000,
 		"status": "P"
@@ -188,22 +194,27 @@ Result<SimpleTerminalGroupApkDTO> result = terminalGroupApkApi.searchTerminalGro
 
 The type in dataSet is SimpleTerminalGroupApkDTO. And the structure like below.
 
-| Name           | Type                     | Description                                                  |
-| :------------- | :----------------------- | :----------------------------------------------------------- |
-| id             | Long                     | the id of terminal group apk                                 |
-| apkPackageName | String                   | the packageName of terminal group apk                        |
-| apkVersionName | String                   | the version name of terminal group apk                       |
-| apkVersionCode | Long                     | the version code of terminal group apk                       |
-| effectiveTime  | String                   |                                                              |
-| expiredTime    | String                   |                                                              |
-| updatedDate    | String                   |                                                              |
+| Name           | Type                     | Description                                                                                                      |
+| :------------- | :----------------------- |:-----------------------------------------------------------------------------------------------------------------|
+| id             | Long                     | the id of terminal group apk                                                                                     |
+| apkPackageName | String                   | the packageName of terminal group apk                                                                            |
+| apkVersionName | String                   | the version name of terminal group apk                                                                           |
+| apkVersionCode | Long                     | the version code of terminal group apk                                                                           |
+| effectiveTime  | String                   |                                                                                                                  |
+| expiredTime    | String                   |                                                                                                                  |
+| installStartTime | String                 | the daily install start time, in HH:mm:ss format                                                                 |
+| installEndTime | String                   | the daily install end time, in HH:mm:ss format                                                                   |
+| installWeeklyDay | String                 | the days for installation: 1=Sunday, ..., 7=Saturday, separated by ','                                           |
+| updatedDate    | String                   |                                                                                                                  |
 | actionStatus   | int                      | the action status, value can be 0 and 1, please refer to [Action Status](APPENDIX.md#user-content-action-status) |
-| status         | String                   | the push status                                              |
-| pendingCount   | int                      |                                                              |
-| successCount   | int                      |                                                              |
-| failedCount    | int                      |                                                              |
-| filteredCount  | int                      |                                                              |
-| groupApkParam  | TerminalGroupApkParamDTO | the structure like below                                     |
+| status         | String                   | the push status                                                                                                  |
+| pendingCount   | int                      |                                                                                                                  |
+| successCount   | int                      |                                                                                                                  |
+| failedCount    | int                      |                                                                                                                  |
+| filteredCount  | int                      |                                                                                                                  |
+| groupApkParam  | TerminalGroupApkParamDTO | the structure like below                                                                                         |
+
+Note: in returned data installStartTime and installEndTime are in HH:mm:ss format (e.g. 08:30:00), while create requests use HH:mm (e.g. 08:30); installWeeklyDay uses 1 for Sunday through 7 for Saturday, with multiple days separated by ',' (e.g. 1,3,7).
 
 The type in data is TerminalGroupApkParamDTO. And the structure like below.
 
@@ -260,8 +271,13 @@ Structure of class CreateTerminalGroupApkRequest.
 | wifiOnly                  | Boolean               | true     | Whether to download over Wi-Fi or Cable network only, don’t allow to download over the cellular network                                                                                                                                                                                                                                            |
 | effectiveTime             | Date                  | true     | The time when to start the push task                                                                                                                                                                                                                                                                                                               |
 | expiredTime               | Date                  | true     | The time when to stop the push task                                                                                                                                                                                                                                                                                                                |
+| installStartTime          | String                | true     | The daily start time for installation, in HH:mm format                                                                                                                                                                                                                                                                                               |
+| installEndTime            | String                | true     | The daily end time for installation, in HH:mm format                                                                                                                                                                                                                                                                                                 |
+| installWeeklyDay          | String                | true     | Days of the week for installation: Sunday=1, Monday=2, ..., Saturday=7; multiple days separated by ','                                                                                                                                                                                                                                               |
 | validateUndefinedParameter  | Boolean               | true     | Whether to validate undefined parameters                                                                                                                                                                                                                                                                                                             |
 | launcher                   | Boolean               | true     | Whether to set the app as the terminal default launcher                                                                                                                                                                                                                                                                                             |
+
+Note: installStartTime and installEndTime are in HH:mm format (e.g. 08:30). installWeeklyDay uses 1 for Sunday through 7 for Saturday (1=Sunday, 2=Monday, 3=Tuesday, 4=Wednesday, 5=Thursday, 6=Friday, 7=Saturday), and multiple days are separated by ',' (e.g. 1,3,7).
 
 Structure of class FileParameter
 
@@ -274,11 +290,14 @@ Structure of class FileParameter
 **Sample codes**
 
 ```
-TerminalGroupApkApi terminalGroupApkApi = new TerminalGroupApkApi("https://api.whatspos.com/p-market-api", "RCA9MDH6YN3WSSGPW6TJ", "TUNLDZVZECHNKZ4FW07XFCKN2W0N8ZDEA5ENKZYN");
+TerminalGroupApkApi terminalGroupApkApi = new TerminalGroupApkApi("https://api.whatspos.com/p-market-api", "YOUR_API_KEY", "YOUR_API_SECRET");
 CreateTerminalGroupApkRequest createRequest = new CreateTerminalGroupApkRequest();
 createRequest.setGroupId(16543L); 
 createRequest.setPushTemplateName("testCreate3RD-result-api-test-CREATEbY-newest-12334111");
 createRequest.setPackageName("com.baidu.tieba");
+createRequest.setInstallStartTime("08:30");
+createRequest.setInstallEndTime("18:00");
+createRequest.setInstallWeeklyDay("1,3,7");
 createRequest.setTemplateName("123 (3).xml");
 //  Map<String, String> parameters = new HashMap<String, String>();
 //  parameters.put("sys_F1_sys_cap_test01", "abc");
@@ -395,8 +414,13 @@ Structure of class CreateTerminalGroupApkPartialParamRequest.
 | wifiOnly                   | Boolean               | true     | Whether to download over Wi-Fi or Cable network only, don’t allow to download over the cellular network                                                                                                                                                                                                                                            |
 | effectiveTime              | Date                  | true     | The time when to start the push task                                                                                                                                                                                                                                                                                                               |
 | expiredTime                | Date                  | true     | The time when to stop the push task                                                                                                                                                                                                                                                                                                                |
+| installStartTime           | String                | true     | The daily start time for installation, in HH:mm format                                                                                                                                                                                                                                                                                             |
+| installEndTime             | String                | true     | The daily end time for installation, in HH:mm format                                                                                                                                                                                                                                                                                               |
+| installWeeklyDay           | String                | true     | Days of the week for installation: Sunday=1, Monday=2, ..., Saturday=7; multiple days separated by ','                                                                                                                                                                                                                                             |
 | partialPid                 | String                | false    | The parameter pid which you want to push, split by ','                                                                                                                                                                                                                                                                                             |
 | validateUndefinedParameter | Boolean               | true     | Whether to validate undefined parameters                                                                                                                                                                                                                                                                                                           |
+
+Note: installStartTime and installEndTime are in HH:mm format (e.g. 08:30). installWeeklyDay uses 1 for Sunday through 7 for Saturday (1=Sunday, 2=Monday, 3=Tuesday, 4=Wednesday, 5=Thursday, 6=Friday, 7=Saturday), and multiple days are separated by ',' (e.g. 1,3,7).
 
 Structure of class FileParameter
 
@@ -409,7 +433,7 @@ Structure of class FileParameter
 **Sample codes**
 
 ```
-TerminalGroupApkApi terminalGroupApkApi = new TerminalGroupApkApi("https://api.whatspos.com/p-market-api", "RCA9MDH6YN3WSSGPW6TJ", "TUNLDZVZECHNKZ4FW07XFCKN2W0N8ZDEA5ENKZYN");
+TerminalGroupApkApi terminalGroupApkApi = new TerminalGroupApkApi("https://api.whatspos.com/p-market-api", "YOUR_API_KEY", "YOUR_API_SECRET");
 CreateTerminalGroupApkPartialParamRequest createRequest = new CreateTerminalGroupApkPartialParamRequest();
 createRequest.setGroupId(16543L); 
 createRequest.setPushTemplateName("testCreate3RD-result-api-test-CREATEbY-newest-12334111");
@@ -521,7 +545,7 @@ public Result<SimpleTerminalGroupApkDTO> suspendTerminalGroupApk(Long groupApkId
 **Sample codes**
 
 ```
-TerminalGroupApkApi terminalGroupApkApi = new TerminalGroupApkApi("https://api.whatspos.com/p-market-api", "RCA9MDH6YN3WSSGPW6TJ", "TUNLDZVZECHNKZ4FW07XFCKN2W0N8ZDEA5ENKZYN");
+TerminalGroupApkApi terminalGroupApkApi = new TerminalGroupApkApi("https://api.whatspos.com/p-market-api", "YOUR_API_KEY", "YOUR_API_SECRET");
 Result<SimpleTerminalGroupApkDTO> result = terminalGroupApkApi.suspendTerminalGroupApk(1743L);
 ```
 
@@ -601,7 +625,7 @@ public Result<String> deleteTerminalGroupApk(Long groupApkId)
 **Sample codes**
 
 ```
-TerminalGroupApkApi terminalGroupApkApi = new TerminalGroupApkApi("https://api.whatspos.com/p-market-api", "RCA9MDH6YN3WSSGPW6TJ", "TUNLDZVZECHNKZ4FW07XFCKN2W0N8ZDEA5ENKZYN");
+TerminalGroupApkApi terminalGroupApkApi = new TerminalGroupApkApi("https://api.whatspos.com/p-market-api", "YOUR_API_KEY", "YOUR_API_SECRET");
 Result<String> result = terminalGroupApkApi.deleteTerminalGroupApk(1743L);
 ```
 

@@ -1,14 +1,23 @@
 # Changelog  
 ## 11.2.0
+* Add post data field `partialPid` to TerminalApkParameterApi - `createApkParameter` API to create a partial parameter template, no new endpoint added; omit `partialPid` to create a full template, the partial push must be enabled for the marketplace and the app. Add the return field `partialPid` to TerminalApkParameterApi - `searchTerminalApkParameter`, `getTerminalApkParameter` APIs
+* Add `installStartTime`, `installEndTime` and `installWeeklyDay` fields to TerminalApkApi - `createTerminalApk`, `createTerminalApkWithPartialParams`, `searchTerminalApk`, `getTerminalApk` and TerminalGroupApkApi - `createAndActiveGroupApk`, `createAndActiveGroupApkWithPartialParams`, `searchTerminalGroupApk`, `getTerminalGroupApk` APIs (request fields for create APIs, return fields for query APIs). create request time fields use HH:mm format; returned time fields use HH:mm:ss format; `installWeeklyDay` uses 1 for Sunday through 7 for Saturday, with multiple days separated by ','
+* Add MerchantApi - `moveMerchant` API to move a merchant to another reseller. The migration is processed asynchronously; a successful 204 response means the migration request has been accepted
 * Add TerminalApi - `setTerminalGeoFence`, `setTerminalGeoFenceBySn` API support direct center-point mode (omit `templateName`, provide `lat`/`lng`/`radius` with `geofenceType`=P), no new endpoints added
 * Add TerminalApi - `pushCmdToTerminal`, `pushCmdToTerminalBySn` support the new `TerminalPushCmd.FactoryReset` command to remotely factory reset a terminal (by terminal id and by serialNo), no new endpoints added; note that all the data stored on the terminal (installed applications, firmware, settings, geolocation, etc.) will be cleared and the terminal will perform the factory reset after receiving the command
 * Add TerminalApi - `pushCmdToTerminal`, `pushCmdToTerminalBySn` new overloads with the `cancel` parameter to cancel the pending task of a command instead of pushing it, no new endpoints added; the previous overloads are kept and behave as `cancel=false`
 * Add TerminalApi - `getTerminalFactoryResetResult`, `getTerminalFactoryResetResultBySn` API to query the execution result of the latest factory reset task of a terminal (status 0-4 and the optional failure `remark`); business code 15103 is returned when the terminal has no factory reset task record
+* Add post data field `type` in AirEMMDeviceApi - `createRegisterQRCode` API to replace the deprecated `deviceType` field. C(Company Owner - Device Owner mode), E(Employee Owner - Profile Owner mode)
+* Add `type` field to describe the device management mode in AirEMMDeviceApi - `findEmmDevices`, `getEmmDevice` APIs. F(Fully Managed - Device Owner mode), C(COPE - Profile Owner mode), B(BYOD - Profile Owner mode), U(Unknown)
+* Deprecate the `securityStatus` field in AirEMMDeviceApi - `getEmmDevice` API; use key `EMM_DEVICE_RISK` in AirEMMDeviceDetailApi - `getEmmDeviceDashboardDetail` API instead
+* Add key `EMM_DEVICE_BUILD_NUMBER` in AirEMMDeviceDetailApi - `getEmmDeviceDashboardDetail` API
 
 ## 11.1.0
 ### New Feature
 * Add TerminalApi - `searchTamperedTerminal` API
 * Add parameter query `includeGroupInfo` and return `groups` in TerminalApi - `getTerminal`, `getTerminalBySn` API
+* Add parameter query `tid` in ParameterPushHistoryApi - `searchParameterPushHistory`,  `searchParameterPushHistoryByTid`, `searchOptimizedParameterPushHistoryByTid`, `searchLatestParameterPushHistoryByTid`, `searchLatestOptimizedParameterPushHistoryByTid` API
+* Add post data field `useNewFilter` in GoInsightApi - `findDataFromInsight` API
 * EmmPolicyApi - `createResellerEmmPolicy`,`createMerchantEmmPolicy`,`createDeviceEmmPolicy`, Optimize parameter description
 * Rebrand EMM to AirEMM in third-party EMM related APIs (documentation names and descriptions only, no changes to endpoints, parameters or responses), Please refer to the corresponding API doc for details
 * Add TerminalApi - `setTerminalGeoFence`, `setTerminalGeoFenceBySn` API to set terminal security geofence according to a geofence template
@@ -22,7 +31,7 @@
 * Add entityAttributeValues support for reseller and merchant APIs
 
 
-* ## 11.0.0
+## 11.0.0
 ### New Feature
 * Add AppApi - `searchApkSupportedModels` API
 
@@ -47,8 +56,8 @@
 * The `source` attribute within the installedApks object is now returned in the API(TerminalApi-`getTerminal`, `getTerminalBySn`) response.
 * Add EmmDeviceApi - `clearEmmAppData` API
 * Add the return field `imei` in EmmDeviceApi - `getEmmDevice` API
-* Add parameter query `iccId` 、`imei` and  return in EmmDeviceApi-`searchEmmDevice` API
-* Add the return fields `clearStatus`,`clearFlag`,`reason` and`lastClearTime` in EMMDeviceDetail API - `findEmmDeviceInstalledAppPage` API
+* Add parameter query `iccId` and `imei` and return in EmmDeviceApi - `searchEmmDevice` API
+* Add the return fields `clearStatus`, `clearFlag`, `reason` and `lastClearTime` in EmmDeviceDetail API - `findEmmDeviceInstalledAppPage` API
 * Change the structure of `NetworkConfiguration` in EmmPolicyApi - `getResellerEmmPolicy`,`getMerchantEmmPolicy`,`getDeviceEmmPolicy`,`createResellerEmmPolicy`,`createMerchantEmmPolicy`,`createDeviceEmmPolicy` API
 * Add the return field `hideEnterpriseName` in EmmPolicyApi - `getResellerEmmPolicy`,`getMerchantEmmPolicy`,`getDeviceEmmPolicy`,`createResellerEmmPolicy`,`createMerchantEmmPolicy`,`createDeviceEmmPolicy` API.
 * Add the request parameter fields `enableUnattendedAccess` and `unattendedDeviceResponseTime` in EmmPolicyApi - `createResellerEmmPolicy`,`createMerchantEmmPolicy`,`createDeviceEmmPolicy` API
